@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COMICS KRILLION · The Multiverse Dive</title>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sky: #b8d4e8;
+      --surface: #1a3a5c;
+      --mid: #0d2840;
+      --deep: #050a14;
+      --accent: #ff4d6d;
+      --cyan: #4de8ff;
+      --text: #e0f0ff;
+      --dim: #7a9bb8;
+      --rare: #a78bfa;
+      --deepcut: #f472b6;
+      --krillion: #fbbf24;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'VT323', monospace;
+      background: linear-gradient(to bottom, var(--sky) 0%, #6a9fc4 12%, var(--surface) 28%, var(--mid) 55%, var(--deep) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.45;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.035) 2px,
+        rgba(0,0,0,0.035) 4px
+      );
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 1.6rem 1rem 4rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      text-align: center;
+      padding: 1.8rem 0 1.4rem;
+    }
+
+    .title {
+      font-size: clamp(2.6rem, 10vw, 4.8rem);
+      letter-spacing: 0.07em;
+      background: linear-gradient(90deg, var(--accent), #fff, var(--cyan));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.2rem;
+    }
+
+    .tagline {
+      font-size: 1.25rem;
+      color: var(--cyan);
+      letter-spacing: 0.12em;
+      margin-bottom: 0.4rem;
+    }
+
+    .sub { font-size: 1.05rem; color: var(--dim); }
+
+    .boat {
+      width: 80px; height: 44px;
+      margin: 1.1rem auto 0;
+      position: relative;
+    }
+    .boat-body {
+      position: absolute; bottom: 0; width: 72px; height: 20px;
+      background: #0a1628;
+      clip-path: polygon(0 40%, 10% 0, 90% 0, 100% 40%, 95% 100%, 5% 100%);
+    }
+    .boat-cabin {
+      position: absolute; bottom: 16px; left: 24px;
+      width: 24px; height: 16px; background: #0a1628;
+    }
+    .boat-mast {
+      position: absolute; bottom: 30px; left: 34px;
+      width: 3px; height: 18px; background: #0a1628;
+    }
+    .boat-flag {
+      position: absolute; bottom: 42px; left: 37px;
+      width: 14px; height: 9px; background: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.4rem;
+      margin: 1.3rem 0 1.6rem;
+    }
+
+    .nav-btn {
+      background: rgba(5, 10, 20, 0.72);
+      border: 2px solid var(--cyan);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1.05rem;
+      padding: 0.45rem 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      letter-spacing: 0.03em;
+    }
+    .nav-btn:hover, .nav-btn.active {
+      background: var(--cyan);
+      color: var(--deep);
+      box-shadow: 0 0 14px rgba(77, 232, 255, 0.4);
+    }
+
+    section { display: none; animation: fadeIn 0.3s ease; }
+    section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel {
+      background: rgba(5, 10, 20, 0.86);
+      border: 2px solid rgba(77, 232, 255, 0.3);
+      padding: 1.3rem 1.15rem;
+      margin-bottom: 1.1rem;
+      position: relative;
+    }
+    .panel::before {
+      content: "";
+      position: absolute;
+      top: -2px; left: 16px;
+      width: 34px; height: 2px;
+      background: var(--accent);
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      color: var(--cyan);
+      margin-bottom: 0.65rem;
+      letter-spacing: 0.04em;
+    }
+    h3 {
+      font-size: 1.25rem;
+      color: var(--accent);
+      margin: 1rem 0 0.4rem;
+    }
+    p, li {
+      font-size: 1.15rem;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+    ul { padding-left: 1.2rem; }
+
+    .depth-marker {
+      font-size: 0.9rem;
+      color: var(--dim);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.4rem;
+    }
+
+    .prompt-card {
+      background: rgba(0,0,0,0.4);
+      border: 1px solid rgba(77,232,255,0.2);
+      padding: 1rem 0.9rem;
+      margin-bottom: 0.85rem;
+    }
+    .prompt-num {
+      font-size: 0.9rem;
+      color: var(--dim);
+      letter-spacing: 0.06em;
+      margin-bottom: 0.3rem;
+    }
+    .prompt-text {
+      font-size: 1.35rem;
+      color: #fff;
+      margin-bottom: 0.6rem;
+    }
+    .answers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .tier {
+      font-size: 0.9rem;
+      padding: 0.18rem 0.5rem;
+      border: 1px solid;
+    }
+    .tier.plankton { background: rgba(148,163,184,0.15); border-color: #94a3b8; color: #cbd5e1; }
+    .tier.school { background: rgba(56,189,248,0.12); border-color: #38bdf8; color: #7dd3fc; }
+    .tier.rare { background: rgba(167,139,250,0.15); border-color: var(--rare); color: #c4b5fd; }
+    .tier.deep { background: rgba(244,114,182,0.15); border-color: var(--deepcut); color: #f9a8d4; }
+    .tier.krillion { background: rgba(251,191,36,0.18); border-color: var(--krillion); color: #fcd34d; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.8rem 0 1.1rem;
+      font-size: 0.95rem;
+    }
+
+    .begin-btn, .action-btn {
+      display: block;
+      width: 100%;
+      max-width: 300px;
+      margin: 1.3rem auto 0;
+      background: rgba(5,10,20,0.9);
+      border: 3px solid var(--cyan);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1.3rem;
+      padding: 0.7rem;
+      cursor: pointer;
+      letter-spacing: 0.06em;
+      transition: all 0.2s;
+      text-align: center;
+    }
+    .begin-btn:hover, .action-btn:hover {
+      background: var(--cyan);
+      color: var(--deep);
+      box-shadow: 0 0 20px rgba(77,232,255,0.5);
+    }
+    .action-btn.secondary {
+      border-color: var(--dim);
+      color: var(--dim);
+      margin-top: 0.6rem;
+    }
+    .action-btn.secondary:hover {
+      background: var(--dim);
+      color: var(--deep);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 0.7rem;
+      margin: 0.9rem 0;
+    }
+    .stat {
+      background: rgba(0,0,0,0.35);
+      padding: 0.7rem;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .stat-num { font-size: 1.7rem; color: var(--cyan); }
+    .stat-label { font-size: 0.9rem; color: var(--dim); }
+
+    footer {
+      text-align: center;
+      margin-top: 2.2rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid rgba(77,232,255,0.12);
+      font-size: 1rem;
+      color: var(--dim);
+    }
+
+    .fish {
+      position: fixed;
+      font-size: 1.25rem;
+      opacity: 0.28;
+      pointer-events: none;
+      animation: swim 22s linear infinite;
+    }
+    .fish:nth-child(1) { top: 36%; left: -30px; animation-delay: 0s; }
+    .fish:nth-child(2) { top: 50%; left: -30px; animation-delay: 8s; }
+    .fish:nth-child(3) { top: 66%; left: -30px; animation-delay: 15s; }
+    @keyframes swim {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(calc(100vw + 60px)); }
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+    .filter-btn {
+      background: rgba(5,10,20,0.6);
+      border: 1px solid rgba(77,232,255,0.28);
+      color: var(--dim);
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 0.3rem 0.6rem;
+      cursor: pointer;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* DIVE MODE */
+    .dive-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 1.15rem;
+    }
+    .dive-hud span { color: var(--cyan); }
+    .timer-bar {
+      height: 6px;
+      background: rgba(255,255,255,0.1);
+      margin: 0.8rem 0 1.2rem;
+      overflow: hidden;
+    }
+    .timer-fill {
+      height: 100%;
+      background: var(--cyan);
+      width: 100%;
+      transition: width 0.1s linear;
+    }
+    .timer-fill.urgent { background: var(--accent); }
+    .answer-input {
+      width: 100%;
+      background: rgba(0,0,0,0.5);
+      border: 2px solid var(--cyan);
+      color: #fff;
+      font-family: inherit;
+      font-size: 1.4rem;
+      padding: 0.7rem 0.9rem;
+      margin-bottom: 0.8rem;
+      outline: none;
+    }
+    .answer-input:focus { box-shadow: 0 0 12px rgba(77,232,255,0.35); }
+    .dive-result {
+      margin-top: 0.8rem;
+      padding: 0.7rem;
+      background: rgba(0,0,0,0.4);
+      border-left: 3px solid var(--cyan);
+      font-size: 1.15rem;
+    }
+    .dive-result.miss { border-color: var(--dim); color: var(--dim); }
+    .final-score {
+      text-align: center;
+      font-size: 2.2rem;
+      color: var(--krillion);
+      margin: 1rem 0;
+    }
+    .depth-display {
+      font-size: 1.3rem;
+      color: var(--cyan);
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="fish">🐟</div>
+  <div class="fish">🦑</div>
+  <div class="fish">🦐</div>
+
+  <div class="container">
+    <header>
+      <div class="title">COMICS</div>
+      <div class="tagline">THE MULTIVERSE DIVE</div>
+      <div class="sub">Marvel &amp; DC · rarer answers sink deeper</div>
+      <div class="boat">
+        <div class="boat-flag"></div>
+        <div class="boat-mast"></div>
+        <div class="boat-cabin"></div>
+        <div class="boat-body"></div>
+      </div>
+    </header>
+
+    <nav>
+      <button class="nav-btn active" data-section="home">SURFACE</button>
+      <button class="nav-btn" data-section="dive">DIVE</button>
+      <button class="nav-btn" data-section="database">BANK</button>
+      <button class="nav-btn" data-section="marvel">MARVEL</button>
+      <button class="nav-btn" data-section="dc">DC</button>
+      <button class="nav-btn" data-section="deep">DEEP</button>
+    </nav>
+
+    <!-- HOME -->
+    <section id="home" class="active">
+      <div class="panel">
+        <div class="depth-marker">── 0m · SURFACE ──</div>
+        <h2>Welcome to the Dive</h2>
+        <p>Two universes. Countless heroes. One ocean of stories.</p>
+        <p>Krillion-style open prompts about Marvel &amp; DC. Obvious answers float. Rare ones sink you deeper.</p>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-num" id="stat-prompts">0</div>
+            <div class="stat-label">PROMPTS</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">5</div>
+            <div class="stat-label">RARITY TIERS</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">7</div>
+            <div class="stat-label">PER DIVE</div>
+          </div>
+        </div>
+        <button class="begin-btn" data-section="dive">▼ BEGIN DESCENT ▼</button>
+      </div>
+    </section>
+
+    <!-- PLAYABLE DIVE -->
+    <section id="dive">
+      <div class="panel" id="dive-setup">
+        <div class="depth-marker">── PREPARE TO DIVE ──</div>
+        <h2>Daily Multiverse Dive</h2>
+        <p>7 random prompts. Type one answer each. Rarer = deeper. 25 seconds per prompt (optional timer).</p>
+        <p style="color:var(--dim);font-size:1.05rem;">Answers are matched loosely (case-insensitive, partial). Scoring is approximate — this is a fan tool, not official rarity data.</p>
+        <label style="display:flex;align-items:center;gap:0.5rem;margin:1rem 0;font-size:1.15rem;cursor:pointer;">
+          <input type="checkbox" id="use-timer" checked /> Use 25-second timer
+        </label>
+        <button class="action-btn" id="start-dive">▼ BEGIN DESCENT ▼</button>
+      </div>
+
+      <div class="panel" id="dive-play" style="display:none;">
+        <div class="dive-hud">
+          <div>PROMPT <span id="dive-num">1</span> / 7</div>
+          <div>SCORE <span id="dive-score">0</span></div>
+          <div>DEPTH <span id="dive-depth">0</span>m</div>
+        </div>
+        <div class="timer-bar"><div class="timer-fill" id="timer-fill"></div></div>
+        <div class="prompt-text" id="dive-prompt" style="margin-bottom:1rem;"></div>
+        <input type="text" class="answer-input" id="dive-input" placeholder="Type your answer..." autocomplete="off" />
+        <button class="action-btn" id="submit-answer">DIVE</button>
+        <div id="dive-feedback"></div>
+      </div>
+
+      <div class="panel" id="dive-end" style="display:none;">
+        <div class="depth-marker">── DIVE COMPLETE ──</div>
+        <h2>How deep did you go?</h2>
+        <div class="depth-display" id="final-depth"></div>
+        <div class="final-score" id="final-score"></div>
+        <div id="dive-summary"></div>
+        <button class="action-btn" id="dive-again">DIVE AGAIN</button>
+        <button class="action-btn secondary" data-section="database">VIEW QUESTION BANK</button>
+      </div>
+    </section>
+
+    <!-- QUESTION DATABASE -->
+    <section id="database">
+      <div class="panel">
+        <div class="depth-marker">── QUESTION BANK · EXPANDED ──</div>
+        <h2>Deep Question Database</h2>
+        <p>Open prompts with example answers by rarity tier.</p>
+        <div class="legend">
+          <span class="tier plankton">Plankton · 10</span>
+          <span class="tier school">Schooler · 30</span>
+          <span class="tier rare">Rare · 60</span>
+          <span class="tier deep">Deep Cut · 85</span>
+          <span class="tier krillion">One in a Krillion · 100</span>
+        </div>
+        <div class="filter-row">
+          <button class="filter-btn active" data-filter="all">ALL</button>
+          <button class="filter-btn" data-filter="marvel">MARVEL</button>
+          <button class="filter-btn" data-filter="dc">DC</button>
+          <button class="filter-btn" data-filter="both">BOTH</button>
+          <button class="filter-btn" data-filter="characters">CHARACTERS</button>
+          <button class="filter-btn" data-filter="teams">TEAMS</button>
+          <button class="filter-btn" data-filter="lore">LORE</button>
+          <button class="filter-btn" data-filter="creators">CREATORS</button>
+          <button class="filter-btn" data-filter="objects">OBJECTS</button>
+          <button class="filter-btn" data-filter="animals">ANIMALS</button>
+        </div>
+        <div id="prompt-list"></div>
+      </div>
+    </section>
+
+    <!-- MARVEL -->
+    <section id="marvel">
+      <div class="panel">
+        <div class="depth-marker">── 200m · MARVEL DEPTHS ──</div>
+        <h2>Marvel Universe</h2>
+        <p>1960s onward. Heroes who feel human — they argue, fail, and live in a shared, changing world.</p>
+        <h3>Core Pillars</h3>
+        <ul>
+          <li>Spider-Man — the everyman</li>
+          <li>Avengers — Earth’s mightiest (and messiest)</li>
+          <li>X-Men — mutants as metaphor</li>
+          <li>Fantastic Four — the first modern super-family</li>
+          <li>Street-level: Daredevil, Punisher, Blade</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- DC -->
+    <section id="dc">
+      <div class="panel">
+        <div class="depth-marker">── 350m · DC DEPTHS ──</div>
+        <h2>DC Universe</h2>
+        <p>Older house. Superman 1938. Myth, icons, larger-than-life symbolism.</p>
+        <h3>Core Pillars</h3>
+        <ul>
+          <li>Superman — the ideal</li>
+          <li>Batman — the dark detective</li>
+          <li>Wonder Woman — warrior of truth</li>
+          <li>Justice League — gods among mortals</li>
+          <li>Green Lantern, Flash, Aquaman — mythic roster</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- DEEP -->
+    <section id="deep">
+      <div class="panel">
+        <div class="depth-marker">── 3800m · ABYSSAL LORE ──</div>
+        <h2>Signature Deep Cuts</h2>
+        <p>A taste of the rarest material in the bank.</p>
+        <h3>Marvel</h3>
+        <p>
+          <span class="tier deep">Deep Cut</span> Original Human Torch was android Jim Hammond.<br>
+          <span class="tier krillion">One in a Krillion</span> Character called “The Living Eraser.”
+        </p>
+        <h3>DC</h3>
+        <p>
+          <span class="tier deep">Deep Cut</span> Superman first appeared leaping, not flying.<br>
+          <span class="tier krillion">One in a Krillion</span> Matter-Eater Lad’s power is exactly that.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      Fan-made · Not affiliated with Marvel, DC, or Krillion<br>
+      Inspired by the daily dive aesthetic · Question bank v2.0
+    </footer>
+  </div>
+
+  <script>
+    // ============================================================
+    // DEEP QUESTION DATABASE v2 — Marvel & DC
+    // Tags: characters, teams, lore, creators, objects, animals
+    // ============================================================
+    const PROMPTS = [
+      // ========== ORIGINAL + CORE ==========
+      { id:1, universe:"marvel", tags:["characters"], prompt:"Name a member of the Avengers who is not a founding member.",
+        answers:{ plankton:["Iron Man","Thor","Hulk","Captain America"], school:["Black Widow","Hawkeye","Vision","Scarlet Witch","Falcon"], rare:["Quicksilver","She-Hulk","Wonder Man","Hercules","Black Panther"], deep:["Moondragon","Tigra","Swordsman","Mantis","Beast"], krillion:["Firebird","Jocasta","Hellcat","Two-Gun Kid","Dr. Druid"] }},
+      { id:2, universe:"marvel", tags:["characters"], prompt:"Name a Spider-Man villain.",
+        answers:{ plankton:["Green Goblin","Doctor Octopus","Venom","Sandman"], school:["Mysterio","Vulture","Electro","Kraven","Rhino"], rare:["Chameleon","Scorpion","Shocker","Lizard","Kingpin"], deep:["Morbius","Jackal","Carrion","Spot","Overdrive"], krillion:["The Living Brain","Big Wheel","Hypno-Hustler","Will o' the Wisp"] }},
+      { id:3, universe:"marvel", tags:["characters"], prompt:"Name an X-Men character who has been a member of the team.",
+        answers:{ plankton:["Wolverine","Cyclops","Storm","Jean Grey","Professor X"], school:["Nightcrawler","Colossus","Rogue","Gambit","Iceman"], rare:["Kitty Pryde","Emma Frost","Beast","Angel","Psylocke"], deep:["Forge","Banshee","Dazzler","Longshot","Strong Guy"], krillion:["Multiple Man","Siryn","Cannonball","Magik","Rictor"] }},
+      { id:4, universe:"marvel", tags:["characters"], prompt:"Name a member of the Fantastic Four (past or present).",
+        answers:{ plankton:["Mr. Fantastic","Invisible Woman","Human Torch","The Thing"], school:["She-Hulk","Crystal","Medusa","Ant-Man","Black Panther"], rare:["Ms. Marvel (Sharon Ventura)","Namora","Storm","Luke Cage"], deep:["Powerhouse","Nova (Frankie Raye)"], krillion:["Spider-Man (temporary)","Wolverine (temporary)"] }},
+      { id:5, universe:"marvel", tags:["characters"], prompt:"Name a street-level Marvel hero (mostly city-based, not cosmic).",
+        answers:{ plankton:["Daredevil","Punisher","Spider-Man"], school:["Jessica Jones","Luke Cage","Iron Fist","Moon Knight"], rare:["Elektra","Blade","Ghost Rider","Cloak","Dagger"], deep:["White Tiger","Prowler","Silver Sable","Shroud","Paladin"], krillion:["Bengal","Jack Flag","Typeface","Man-Wolf","Night Thrasher"] }},
+      { id:6, universe:"marvel", tags:["characters"], prompt:"Name a Marvel character who can fly under their own power.",
+        answers:{ plankton:["Iron Man","Thor","Storm","Angel"], school:["Vision","Falcon","Ms. Marvel","Captain Marvel","Human Torch"], rare:["Nova","Quasar","Blue Marvel","Sentry","Wonder Man"], deep:["Mantis","Sunspot","Cannonball","Ikaris","Starfox"], krillion:["Darkstar","Mentallo","Nighthawk","Hyperion"] }},
+      { id:7, universe:"marvel", tags:["characters"], prompt:"Name a member of the Guardians of the Galaxy.",
+        answers:{ plankton:["Star-Lord","Gamora","Drax","Rocket","Groot"], school:["Mantis","Nebula","Yondu","Adam Warlock"], rare:["Phyla-Vell","Cosmo","Krugarr","Major Victory"], deep:["Bug","Moondragon","Jack Flag","Martinex"], krillion:["Charlie-27","Nikki","Starhawk"] }},
+      { id:8, universe:"marvel", tags:["characters"], prompt:"Name a Marvel villain who has been part of the Masters of Evil.",
+        answers:{ plankton:["Ultron","Baron Zemo","Enchantress"], school:["Klaw","Whirlwind","Tiger Shark","Melter"], rare:["Black Knight (Nathan Garrett)","Radioactive Man","Executioner"], deep:["Moonstone","Fixer","Grey Gargoyle","Crimson Dynamo"], krillion:["Cyclone","Blackout"] }},
+      { id:9, universe:"marvel", tags:["lore"], prompt:"Name a major Marvel crossover event.",
+        answers:{ plankton:["Civil War","Infinity War","Secret Wars","Age of Apocalypse"], school:["House of M","Secret Invasion","Avengers vs X-Men","Dark Reign"], rare:["Annihilation","Siege","Fear Itself","Axis","Original Sin"], deep:["Maximum Security","Acts of Vengeance","Inferno","Mutant Massacre"], krillion:["Atlantis Attacks","Evolutionary War","Operation: Galactic Storm"] }},
+      { id:10, universe:"marvel", tags:["lore"], prompt:"Name a planet or realm that appears in Marvel comics.",
+        answers:{ plankton:["Asgard","Knowhere","Xandar"], school:["Sakaar","Titan","Attilan","Latveria"], rare:["Hala","Skrullos","Counter-Earth","Negative Zone"], deep:["Limbo (Belasco)","Otherworld","Microverse"], krillion:["Poppup","Birj","Kvch"] }},
+      { id:11, universe:"marvel", tags:["objects"], prompt:"Name a type of energy, metal, or substance important in Marvel lore.",
+        answers:{ plankton:["Adamantium","Vibranium","Infinity Stones"], school:["Uru","Mysterium","Cosmic Cube","Terrigen Mists"], rare:["Secondary adamantium","Antarctic vibranium","Unstable molecules"], deep:["Pym Particles","Iso-8","Muramasa blade","Bloodgem"], krillion:["Saurian crystal","Omnium","Reverbium"] }},
+      { id:12, universe:"marvel", tags:["characters"], prompt:"Name a Marvel character who has been the host of the Phoenix Force.",
+        answers:{ plankton:["Jean Grey"], school:["Rachel Summers","Hope Summers","Cyclops"], rare:["Emma Frost","Colossus","Magik","Namora"], deep:["Phoenix Five","Quentin Quire","Frankie Raye"], krillion:["White Phoenix of the Crown"] }},
+      { id:13, universe:"marvel", tags:["characters"], prompt:"Name a character associated with the Inhumans.",
+        answers:{ plankton:["Black Bolt","Medusa","Crystal","Karnak"], school:["Gorgon","Triton","Lockjaw","Maximus"], rare:["Ahura","Luna","Ms. Marvel (Kamala)","Quake"], deep:["Reader","Flint","Iso","Lineage"], krillion:["Tonaja","Alaris","Naja"] }},
+      { id:14, universe:"marvel", tags:["characters"], prompt:"Name a Marvel character who is or was a king or queen.",
+        answers:{ plankton:["Black Panther","Namor","Thor"], school:["Doctor Doom","Black Bolt","Storm"], rare:["Medusa","Attuma","Hercules","Balder"], deep:["Shuri","Loki","Hela"], krillion:["Surtur","Amora"] }},
+      { id:15, universe:"dc", tags:["characters"], prompt:"Name a member of the Justice League.",
+        answers:{ plankton:["Superman","Batman","Wonder Woman","Flash","Green Lantern"], school:["Aquaman","Martian Manhunter","Cyborg","Green Arrow","Black Canary"], rare:["Hawkman","Hawkgirl","Zatanna","Atom","Firestorm"], deep:["Vixen","Elongated Man","Red Tornado","Metamorpho"], krillion:["Gypsy","Vibe","Steel","Big Barda","Orion"] }},
+      { id:16, universe:"dc", tags:["characters"], prompt:"Name a Batman villain.",
+        answers:{ plankton:["Joker","Penguin","Riddler","Two-Face","Catwoman"], school:["Scarecrow","Poison Ivy","Mr. Freeze","Bane","Ra's al Ghul"], rare:["Clayface","Killer Croc","Mad Hatter","Man-Bat","Hugo Strange"], deep:["Ventriloquist","Black Mask","Professor Pyg","Hush","Anarky"], krillion:["KGBeast","Calendar Man","Crazy Quilt","Polka-Dot Man","Condiment King"] }},
+      { id:17, universe:"dc", tags:["characters"], prompt:"Name a Superman villain or adversary.",
+        answers:{ plankton:["Lex Luthor","Doomsday","Brainiac","General Zod"], school:["Metallo","Bizarro","Darkseid","Parasite","Mr. Mxyzptlk"], rare:["Toyman","Livewire","Mongul","Silver Banshee"], deep:["Eradicator","Cythonna","Dominus","Manchester Black"], krillion:["Prankster","Atomic Skull","Riot","Composite Superman"] }},
+      { id:18, universe:"dc", tags:["characters"], prompt:"Name a member of the Green Lantern Corps (or related).",
+        answers:{ plankton:["Hal Jordan","John Stewart","Guy Gardner","Kyle Rayner"], school:["Kilowog","Sinestro","Carol Ferris","Simon Baz"], rare:["Jessica Cruz","Alan Scott","Sodam Yat","Mogo"], deep:["Arisia","Tomar-Re","Salaak","G'nort","Bzzd"], krillion:["Ch'p","Dkrtzy RRR","Medphyll","Rot Lop Fan"] }},
+      { id:19, universe:"dc", tags:["characters"], prompt:"Name a speedster in the DC Universe.",
+        answers:{ plankton:["The Flash (Barry Allen)","Kid Flash","Reverse-Flash"], school:["Wally West","Jay Garrick","Zoom","Impulse"], rare:["Jesse Quick","Max Mercury","Johnny Quick","XS"], deep:["Savitar","Godspeed","Accelerated Man"], krillion:["Blurr","Folded Man","The Rival"] }},
+      { id:20, universe:"dc", tags:["characters"], prompt:"Name a member of the Teen Titans (any era).",
+        answers:{ plankton:["Robin","Starfire","Raven","Beast Boy","Cyborg"], school:["Nightwing","Wonder Girl","Kid Flash","Aqualad","Speedy"], rare:["Terra","Jericho","Donna Troy","Red Star"], deep:["Pantha","Wildebeest","Gnarrk","Kole"], krillion:["Herald","Hot Spot","Prysm","Argent"] }},
+      { id:21, universe:"dc", tags:["characters"], prompt:"Name a character associated with the New Gods or Apokolips/New Genesis.",
+        answers:{ plankton:["Darkseid","Orion","Highfather"], school:["Mister Miracle","Big Barda","Granny Goodness","Kalibak"], rare:["Metron","Lightray","Forager","Desaad","Steppenwolf"], deep:["Bekka","Himon","Vykin","Serifan"], krillion:["Fastbak","Justeen","Devilance"] }},
+      { id:22, universe:"dc", tags:["characters"], prompt:"Name a magic-user or mystical character in DC comics.",
+        answers:{ plankton:["Zatanna","Constantine","Doctor Fate"], school:["Swamp Thing","Deadman","Spectre","Madame Xanadu"], rare:["Etrigan","Raven","Klarion","Sargon"], deep:["Doctor Occult","Phantom Stranger","Tim Hunter","Blue Devil"], krillion:["Ibis the Invincible","Arion","Traci Thirteen"] }},
+      { id:23, universe:"dc", tags:["lore"], prompt:"Name a major DC crossover or crisis event.",
+        answers:{ plankton:["Crisis on Infinite Earths","Infinite Crisis","Final Crisis"], school:["Blackest Night","Flashpoint","Identity Crisis","Zero Hour"], rare:["Final Night","Day of Judgment","Our Worlds at War","War of the Gods"], deep:["Millennium","Invasion!","Armageddon 2001","Genesis"], krillion:["Great Darkness Saga","Cosmic Odyssey","Underworld Unleashed"] }},
+      { id:24, universe:"dc", tags:["lore"], prompt:"Name a city or location important in the DC Universe.",
+        answers:{ plankton:["Gotham City","Metropolis","Themyscira"], school:["Central City","Star City","Atlantis","Coast City"], rare:["Keystone City","Opal City","Happy Harbor","Smallville"], deep:["Nanda Parbat","Kahndaq","Markovia","Zandia"], krillion:["Modora","Pokolistan","Dinosaur Island"] }},
+      { id:25, universe:"dc", tags:["objects"], prompt:"Name a type of kryptonite or related substance.",
+        answers:{ plankton:["Green kryptonite","Red kryptonite","Gold kryptonite"], school:["Blue kryptonite","White kryptonite","Black kryptonite"], rare:["Jewel kryptonite","X-kryptonite","Anti-kryptonite"], deep:["Pink kryptonite","Silver kryptonite","Bizarro kryptonite"], krillion:["Magenta kryptonite","Periwinkle kryptonite"] }},
+      { id:26, universe:"dc", tags:["characters"], prompt:"Name a character who has been Robin.",
+        answers:{ plankton:["Dick Grayson","Jason Todd","Tim Drake"], school:["Damian Wayne","Stephanie Brown","Carrie Kelley"], rare:["Duke Thomas","Helena Wayne"], deep:["Bruce Wayne Jr.","Earth-Two Robin"], krillion:["Robin of Earth-3","The Robin King"] }},
+      { id:27, universe:"dc", tags:["characters"], prompt:"Name a member of the Legion of Super-Heroes.",
+        answers:{ plankton:["Cosmic Boy","Saturn Girl","Lightning Lad"], school:["Brainiac 5","Element Lad","Shadow Lass","Ultra Boy"], rare:["Chameleon Boy","Colossal Boy","Invisible Kid","Sun Boy"], deep:["Matter-Eater Lad","Bouncing Boy","Color Kid","Polar Boy"], krillion:["Infectious Lass","Stone Boy","Chlorophyll Kid","Double-Header"] }},
+      { id:28, universe:"both", tags:["characters"], prompt:"Name a character often called among the strongest in their universe.",
+        answers:{ plankton:["Superman","Hulk","Thor","Captain Marvel"], school:["Sentry","Blue Marvel","Shazam","Wonder Woman"], rare:["Gladiator","Hyperion","Martian Manhunter","Black Adam"], deep:["Spectre","Franklin Richards","Michael Demiurgos"], krillion:["Living Tribunal","One Above All","Monitor","Anti-Monitor"] }},
+      { id:29, universe:"both", tags:["characters"], prompt:"Name a character known for using a bow or arrows.",
+        answers:{ plankton:["Hawkeye","Green Arrow"], school:["Speedy","Arsenal","Kate Bishop","Red Arrow"], rare:["Robyn Hood","Arrowette"], deep:["Merlyn","Trickshot"], krillion:["Empress","Golden Archer"] }},
+      { id:30, universe:"both", tags:["lore"], prompt:"Name a comic book company or imprint that is not Marvel or DC.",
+        answers:{ plankton:["Image","Dark Horse","IDW"], school:["Valiant","Boom! Studios","Dynamite","Vertigo"], rare:["WildStorm","Milestone","CrossGen","Eclipse"], deep:["First Comics","Comico","Pacific Comics","Continuity"], krillion:["Charlton","Quality Comics","Fawcett","Dell"] }},
+      { id:31, universe:"both", tags:["characters"], prompt:"Name a major character who has died and returned in comics.",
+        answers:{ plankton:["Superman","Batman","Jean Grey","Captain America"], school:["Jason Todd","Barry Allen","Gwen Stacy (variants)"], rare:["Hal Jordan","Martian Manhunter","Colossus","Nightcrawler"], deep:["Bucky Barnes","Elektra","Psylocke"], krillion:["Ultimate versions","Earth-2 versions"] }},
+      { id:32, universe:"marvel", tags:["characters"], prompt:"Name a member of the Defenders (any roster).",
+        answers:{ plankton:["Hulk","Doctor Strange","Namor","Silver Surfer"], school:["Daredevil","Jessica Jones","Luke Cage","Iron Fist"], rare:["Valkyrie","Nighthawk","Hellcat","Clea"], deep:["Gargoyle","Devil-Slayer","Overmind","Moondragon"], krillion:["Andromeda","Cloud","Interloper","Manslaughter"] }},
+      { id:33, universe:"dc", tags:["characters"], prompt:"Name a member of the Suicide Squad.",
+        answers:{ plankton:["Harley Quinn","Deadshot","Captain Boomerang"], school:["King Shark","Killer Croc","Enchantress","Rick Flag"], rare:["Bronze Tiger","Count Vertigo","Plastique","Slipknot"], deep:["Katana","Parasite","Knockout"], krillion:["Thinker","Shrike","Psi","Multi-Man"] }},
+      { id:34, universe:"marvel", tags:["lore"], prompt:"Name a reality or alternate Earth designation used in Marvel.",
+        answers:{ plankton:["Earth-616","Ultimate Universe","Age of Apocalypse"], school:["House of M","What If...?","Marvel Zombies","1602"], rare:["Earth-1610","Earth-10005","Days of Future Past"], deep:["Earth-928 (2099)","Earth-2149"], krillion:["Earth-9997","Earth-1218"] }},
+      { id:35, universe:"dc", tags:["lore"], prompt:"Name an Earth designation or continuity from DC's multiverse.",
+        answers:{ plankton:["Earth-One","Earth-Two","New 52","Rebirth"], school:["Earth-3","Earth-Prime","Flashpoint","Absolute Universe"], rare:["Earth-X","Earth-S","Earth-C","Kingdom Come"], deep:["Earth-22","Earth-0","Elseworlds"], krillion:["Earth-C-Minus","Earth-41","Hypertime"] }},
+      { id:36, universe:"both", tags:["characters"], prompt:"Name a character famous as a genius inventor or scientist.",
+        answers:{ plankton:["Iron Man","Mr. Fantastic","Lex Luthor","Batman"], school:["Hank Pym","Doctor Doom","Bruce Banner","Ray Palmer"], rare:["Forge","T.O. Morrow","Professor Hamilton","Dr. Sivana"], deep:["High Evolutionary","Mad Thinker","Will Magnus"], krillion:["Professor Ivo","The Thinker"] }},
+      { id:37, universe:"marvel", tags:["characters"], prompt:"Name a character who has been a Herald of Galactus.",
+        answers:{ plankton:["Silver Surfer"], school:["Terrax","Firelord","Air-Walker","Nova (Frankie Raye)"], rare:["Stardust","Red Shift","Fallen One"], deep:["Gabriel the Air-Walker","Morg"], krillion:["Tyrant"] }},
+      { id:38, universe:"dc", tags:["characters"], prompt:"Name a character who has worn the mantle of Blue Beetle.",
+        answers:{ plankton:["Jaime Reyes"], school:["Ted Kord","Dan Garrett"], rare:["Reach scarab hosts"], deep:["Earth-2 versions","Kingdom Come Blue Beetle"], krillion:["Fox Features Blue Beetle","Charlton variants"] }},
+      { id:39, universe:"marvel", tags:["characters"], prompt:"Name a member of the Eternals or Deviants.",
+        answers:{ plankton:["Ikaris","Sersi","Thanos"], school:["Makkari","Thena","Kingo","Phastos"], rare:["Ajak","Sprite","Druig","Gilgamesh"], deep:["Zuras","Kronos","Uranos","Kro"], krillion:["Gammenon","Vampiro","Ransak the Reject"] }},
+      { id:40, universe:"dc", tags:["characters"], prompt:"Name a member of the Endless (Sandman / Vertigo).",
+        answers:{ plankton:["Dream","Death"], school:["Desire","Despair","Delirium","Destruction"], rare:["Destiny"], deep:["Orpheus"], krillion:["First Despair","Aspects and avatars"] }},
+      { id:41, universe:"both", tags:["creators"], prompt:"Name a comic book writer known for major runs on Marvel or DC characters.",
+        answers:{ plankton:["Stan Lee","Alan Moore","Grant Morrison"], school:["Frank Miller","Neil Gaiman","Brian Michael Bendis","Jonathan Hickman"], rare:["Chris Claremont","Geoff Johns","Mark Waid","Kurt Busiek"], deep:["Steve Englehart","Jim Starlin","Walt Simonson","John Byrne"], krillion:["Steve Gerber","Doug Moench","Marv Wolfman","Len Wein"] }},
+      { id:42, universe:"marvel", tags:["characters"], prompt:"Name a character who has been a member of X-Force.",
+        answers:{ plankton:["Deadpool","Cable","Wolverine"], school:["Psylocke","Domino","Cannonball","Warpath"], rare:["Shatterstar","Fantomex","Elixir","X-23"], deep:["Rictor","Siryn","Vanisher","Boom-Boom"], krillion:["Caliban","Moonstar","Strong Guy"] }},
+      { id:43, universe:"dc", tags:["characters"], prompt:"Name a character associated with the Bat-Family (beyond Batman and main Robins).",
+        answers:{ plankton:["Batgirl","Nightwing","Oracle","Alfred"], school:["Huntress","Batwoman","Azrael","Spoiler"], rare:["Cassandra Cain","Stephanie Brown","Duke Thomas","Luke Fox"], deep:["The Signal","Orphan","Bluebird","Harper Row"], krillion:["Bat-Mite","Ace the Bat-Hound","Bat-Cow"] }},
+      { id:44, universe:"marvel", tags:["lore"], prompt:"Name a cosmic entity or abstract being in Marvel.",
+        answers:{ plankton:["Galactus","Eternity","Death","Living Tribunal"], school:["Infinity","Oblivion","Beyonder","Celestials"], rare:["Lord Chaos","Master Order","In-Betweener","Kronos"], deep:["Stranger","Gardener","Collector","Grandmaster"], krillion:["Proemial Gods","Fulcrum","First Firmament","Never Queen"] }},
+      { id:45, universe:"dc", tags:["lore"], prompt:"Name a member of the Green Lantern emotional spectrum (corps or entity).",
+        answers:{ plankton:["Green Lantern","Sinestro Corps","Red Lanterns"], school:["Blue Lanterns","Star Sapphires","Indigo Tribe","Orange Lantern"], rare:["Black Lanterns","White Lantern","Agent Orange"], deep:["Proselyte","Butcher","Adara","Ophidian"], krillion:["Ion","Parallax","The Entity","Predator"] }},
+      { id:46, universe:"both", tags:["characters"], prompt:"Name a character who is (or was) a journalist or reporter.",
+        answers:{ plankton:["Clark Kent","Peter Parker","Lois Lane","Jimmy Olsen"], school:["Vicki Vale","Ben Urich","Robbie Robertson","Cat Grant"], rare:["Iris West","Jack Ryder"], deep:["Tana Moon","Gloriana O'Breen","Trish Tilby"], krillion:["Snapper Carr"] }},
+      { id:47, universe:"marvel", tags:["characters"], prompt:"Name a character connected to Wakanda or the Black Panther mythos.",
+        answers:{ plankton:["Black Panther","Shuri","Killmonger"], school:["Okoye","Nakia","M'Baku","Zuri"], rare:["Storm","White Wolf","Man-Ape","Klaw"], deep:["Kasper Cole","Achebe","Ramonda"], krillion:["Hatut Zeraze","Bast"] }},
+      { id:48, universe:"dc", tags:["characters"], prompt:"Name a member of the Justice Society of America.",
+        answers:{ plankton:["Jay Garrick","Alan Scott","Wonder Woman","Batman (Earth-2)"], school:["Hourman","Doctor Fate","Starman","Sandman","Atom (Al Pratt)"], rare:["Hawkman (Carter Hall)","Hawkgirl","Doctor Mid-Nite","Mr. Terrific"], deep:["Wildcat","Power Girl","Huntress (Helena Wayne)","Stargirl"], krillion:["Johnny Thunder","Thunderbolt","Red Tornado (Ma Hunkel)"] }},
+
+      // ========== OBSCURE TEAMS ==========
+      { id:49, universe:"marvel", tags:["teams","characters"], prompt:"Name a member of the Thunderbolts (any era).",
+        answers:{ plankton:["Baron Zemo","Moonstone","Songbird"], school:["Mach-I / Abner Jenkins","Atlas","Meteorite","Fixer"], rare:["Citizen V","Jolt","Charcoal","Radioactive Man"], deep:["Swordsman (Andreas)","Blizzard","Joystick","Speed Demon"], krillion:["Smuggler","Cyclone","Cardinal"] }},
+      { id:50, universe:"marvel", tags:["teams","characters"], prompt:"Name a member of the Exiles (reality-hopping team).",
+        answers:{ plankton:["Blink","Mimic","Morph"], school:["Sabretooth","Nocturne","Thunderbird","Magnus"], rare:["Beak","Namora","Heather Hudson","Longshot"], deep:["Proteus","Cat","Iron Man (different realities)"], krillion:["Viscinda","T-Bird","Sunfire (Exiles)"] }},
+      { id:51, universe:"dc", tags:["teams","characters"], prompt:"Name a member of the Outsiders (Batman or other eras).",
+        answers:{ plankton:["Batman","Black Lightning","Metamorpho","Geo-Force"], school:["Katana","Halo","Looker","Nightwing"], rare:["Windfall","Technocrat","Faust","Wylde"], deep:["Atomic Knight","Eradicator","Sebastian Faust"], krillion:["Doctor Light (Kimiyo)","Terra (Atlee)"] }},
+      { id:52, universe:"dc", tags:["teams","characters"], prompt:"Name a member of the Birds of Prey.",
+        answers:{ plankton:["Oracle","Black Canary","Huntress"], school:["Batgirl","Lady Blackhawk","The Question (Renee Montoya)"], rare:["Big Barda","Manhunter (Kate Spencer)","Hawkgirl"], deep:["Misfit","Creote","Spy Smasher"], krillion:["Lady Shiva (occasional)","Starling"] }},
+      { id:53, universe:"dc", tags:["teams","characters"], prompt:"Name a member of the Doom Patrol.",
+        answers:{ plankton:["Robotman","Negative Man","Elasti-Girl","Chief"], school:["Crazy Jane","Dorothy Spinner","Rebis","Danny the Street"], rare:["Flex Mentallo","Coagula","Lodestone","Tempest"], deep:["Scorch","Fast Forward","Kid Sith"], krillion:["Mister Nobody","The Brotherhood of Dada members"] }},
+      { id:54, universe:"dc", tags:["teams","characters"], prompt:"Name a member of the Challengers of the Unknown.",
+        answers:{ plankton:["Ace Morgan","Red Ryan","Prof Haley","Rocky Davis"], school:["June Robbins"], rare:["Corinna Stark","Multi-Man (adversary)"], deep:["Clay Brody"], krillion:["The Challengers from other eras"] }},
+      { id:55, universe:"marvel", tags:["teams","characters"], prompt:"Name a member of the Runaways.",
+        answers:{ plankton:["Nico Minoru","Chase Stein","Karolina Dean","Molly Hayes"], school:["Gert Yorkes","Old Lace","Victor Mancha","Xavin"], rare:["Klara Prast","Leapfrog"], deep:["Alex Wilder","Topher"], krillion:["The Gibborim"] }},
+      { id:56, universe:"marvel", tags:["teams","characters"], prompt:"Name a member of the Young Avengers.",
+        answers:{ plankton:["Iron Lad","Patriot","Asgardian / Wiccan","Hulkling"], school:["Kate Bishop","Speed","Stature","Vision (Jonas)"], rare:["Prodigy","Hawkeye (Kate)","Marvel Boy"], deep:["The Adolescent","Noh-Varr"], krillion:["Kid Loki (related era)"] }},
+      { id:57, universe:"dc", tags:["teams","characters"], prompt:"Name a member of the Metal Men.",
+        answers:{ plankton:["Gold","Iron","Lead","Mercury","Tin","Platinum"], school:["Doc Magnus"], rare:["Nameless","Veridium"], deep:["Copper","Cobalt"], krillion:["The Metal Men of other Earths"] }},
+      { id:58, universe:"marvel", tags:["teams","characters"], prompt:"Name a member of the Initiative or a Fifty-State Initiative team.",
+        answers:{ plankton:["Cloud 9","Komodo","Hardball"], school:["Trauma","Ant-Man (Lang)","Justice","Rage"], rare:["Thor Girl","Ultragirl","Triathlon"], deep:["Bengal","Debrii","Gravity"], krillion:["The Order members","The Point Men"] }},
+      { id:59, universe:"dc", tags:["teams","characters"], prompt:"Name a member of the Global Guardians or an international hero team in DC.",
+        answers:{ plankton:["Doctor Mist","Jack O'Lantern","Owlwoman"], school:["Tasmanian Devil","Godiva","Rising Sun"], rare:["Little Mermaid","Olympian","Tuatara"], deep:["Bushmaster","Thunderlord"], krillion:["Gloss","Wild Huntsman"] }},
+      { id:60, universe:"marvel", tags:["teams","characters"], prompt:"Name a member of the New Mutants (classic or later).",
+        answers:{ plankton:["Cannonball","Wolfsbane","Sunspot","Magik"], school:["Karma","Mirage","Cypher","Warlock"], rare:["Magma","Doug Ramsey","Rictor","Boom-Boom"], deep:["Gosamyr","Bird-Brain","Glow"], krillion:["The Demon Bear","White Queen (related)"] }},
+
+      // ========== CREATORS & HISTORY ==========
+      { id:61, universe:"both", tags:["creators"], prompt:"Name a legendary comic book artist known for work at Marvel or DC.",
+        answers:{ plankton:["Jack Kirby","Steve Ditko","Jim Lee"], school:["John Romita Sr.","John Byrne","George Perez","Neal Adams"], rare:["Wally Wood","Joe Kubert","Alex Toth","Gil Kane"], deep:["Steve Rude","Mike Mignola","Frank Quitely","JH Williams III"], krillion:["Nick Cardy","Murphy Anderson","Curt Swan","Carmine Infantino"] }},
+      { id:62, universe:"both", tags:["creators"], prompt:"Name a comic book writer associated with the Silver Age or earlier.",
+        answers:{ plankton:["Stan Lee","Gardner Fox"], school:["John Broome","Robert Kanigher","Otto Binder"], rare:["Bill Finger","Jerry Siegel","Joe Shuster"], deep:["Gardner Fox (more deep cuts)","Edmond Hamilton"], krillion:["Manly Wade Wellman","Alfred Bester (comics)"] }},
+      { id:63, universe:"marvel", tags:["creators","lore"], prompt:"Name a creator strongly associated with a classic X-Men era.",
+        answers:{ plankton:["Chris Claremont","Stan Lee","Jack Kirby"], school:["John Byrne","Dave Cockrum","Jim Lee"], rare:["Louise Simonson","Ann Nocenti","Fabian Nicieza"], deep:["Bill Mantlo","Bob McLeod"], krillion:["Len Wein (Giant-Size)"] }},
+      { id:64, universe:"dc", tags:["creators","lore"], prompt:"Name a creator strongly associated with a major Batman run.",
+        answers:{ plankton:["Frank Miller","Grant Morrison","Scott Snyder"], school:["Jeph Loeb","Chuck Dixon","Dennis O'Neil"], rare:["James Robinson","Greg Rucka","Ed Brubaker"], deep:["Doug Moench","Alan Grant","Steve Englehart"], krillion:["Bill Finger","Gardner Fox"] }},
+      { id:65, universe:"dc", tags:["creators","lore"], prompt:"Name a creator strongly associated with Green Lantern or the emotional spectrum era.",
+        answers:{ plankton:["Geoff Johns"], school:["Ron Marz","Judd Winick","Robert Venditti"], rare:["John Broome","Gil Kane"], deep:["Steve Englehart","Keith Giffen"], krillion:["Martin Nodell"] }},
+      { id:66, universe:"marvel", tags:["creators","lore"], prompt:"Name a creator associated with a major Avengers or cosmic Marvel run.",
+        answers:{ plankton:["Stan Lee","Jack Kirby","Jonathan Hickman"], school:["Kurt Busiek","Brian Michael Bendis","Jim Starlin"], rare:["Roger Stern","Steve Englehart","Roy Thomas"], deep:["Mark Gruenwald","Steve Gerber"], krillion:["Don Heck"] }},
+      { id:67, universe:"both", tags:["lore","creators"], prompt:"Name a comic book age or era (e.g. Golden Age, Silver Age…).",
+        answers:{ plankton:["Golden Age","Silver Age","Modern Age"], school:["Bronze Age","Dark Age","Platinum Age"], rare:["Atomic Age","Copper Age"], deep:["Heroic Age (Marvel)","New 52 era","Rebirth era"], krillion:["Atomic Knights era references"] }},
+      { id:68, universe:"both", tags:["lore"], prompt:"Name a character who first appeared in the Golden Age of comics.",
+        answers:{ plankton:["Superman","Batman","Wonder Woman","Captain America"], school:["The Flash (Jay Garrick)","Green Lantern (Alan Scott)","Hawkman","Doctor Fate"], rare:["The Spectre","Hourman","The Sandman","Plastic Man"], deep:["The Spirit","Blackhawk","Uncle Sam"], krillion:["The Clock","The Flame","Stardust the Super Wizard"] }},
+
+      // ========== OBJECTS & TECH ==========
+      { id:69, universe:"dc", tags:["objects"], prompt:"Name a gadget, vehicle, or piece of tech from Batman's arsenal.",
+        answers:{ plankton:["Batarang","Batmobile","Utility belt","Batcomputer"], school:["Batwing","Batcycle","Grapple gun","Smoke pellets"], rare:["Bat-Shark Repellent","Bat-Shells","Cryptographic sequencer"], deep:["Whirly-Bat","Bat-Gyro","Bat-Mite's tech (joke)"], krillion:["Bat-Radia","Bat-Rang variants from specific eras"] }},
+      { id:70, universe:"marvel", tags:["objects"], prompt:"Name an Iron Man armor designation or notable suit.",
+        answers:{ plankton:["Mark I","Mark III","Hulkbuster","War Machine"], school:["Stealth armor","Space armor","Bleeding Edge","Model 42"], rare:["Thorbuster","Phoenixbuster","Godkiller","Endo-Sym"], deep:["Hydro armor","Arctic armor","Silver Centurion"], krillion:["Tin Man armor","Neo-Classic"] }},
+      { id:71, universe:"dc", tags:["objects"], prompt:"Name something a Green Lantern has created with a power ring (or a famous construct).",
+        answers:{ plankton:["Green fist","Sword","Shield","Giant hand"], school:["Airplane","Mech suit","Bubble","Cage"], rare:["Working machine guns","Complex engines","Clone of a person"], deep:["The 'black hand' constructs","Emotional spectrum constructs"], krillion:["Rot Lop Fan's sonic constructs"] }},
+      { id:72, universe:"marvel", tags:["objects"], prompt:"Name an Infinity-related object or concept.",
+        answers:{ plankton:["Infinity Gauntlet","Infinity Stones","Soul Gem"], school:["Infinity Gems","Reality Stone","Time Stone","Space Stone"], rare:["Infinity Sword","Ultimate Nullifier","Cosmic Cube"], deep:["Heart of the Universe","Infinity Well"], krillion:["The Nemesis entity","Uni-Power"] }},
+      { id:73, universe:"dc", tags:["objects"], prompt:"Name a famous weapon or artifact in the DC Universe.",
+        answers:{ plankton:["Lasso of Truth","Trident of Poseidon","Green Lantern ring"], school:["Helmet of Fate","Mother Box","Boom Tube","Cosmic Staff"], rare:["Spear of Destiny","Dreamstone","All-Blades"], deep:["The Miracle Machine","Book of Destiny"], krillion:["The Nebula Man","The Tornado Champion's essence"] }},
+      { id:74, universe:"marvel", tags:["objects"], prompt:"Name a notable vehicle or ship in Marvel comics.",
+        answers:{ plankton:["Quinjet","Blackbird","Helicarrier"], school:["Milano","S.H.I.E.L.D. Helicarrier","Fantasti-Car"], rare:["Starjammer","Excelsior","S.W.O.R.D. ship"], deep:["The Nautilus (Namor)","Ayesha's ship"], krillion:["The Celestial Madonna related vessels"] }},
+      { id:75, universe:"dc", tags:["objects"], prompt:"Name a notable vehicle or ship in DC comics.",
+        answers:{ plankton:["Batmobile","Javelin-7","Invisible Jet"], school:["Whirlybat","Arrowcar","Boom Tube platforms"], rare:["The Starro-ship","Brainiac's skull ship"], deep:["The Challengers' jet","Metal Men transport"], krillion:["The Haunted Tank (related war comics)"] }},
+      { id:76, universe:"marvel", tags:["objects"], prompt:"Name a type of Iron Man or related tech beyond standard armors.",
+        answers:{ plankton:["Repulsors","Unibeam","Arc reactor"], school:["Extremis","Bleeding Edge nanotech","Hulkbuster protocol"], rare:["Godkiller armor","Phoenixbuster","Endo-Sym"], deep:["Tin Man","Neo-Classic"], krillion:["Model Primus","Hypervelocity"] }},
+
+      // ========== ANIMALS / SIDEKICKS / NON-HUMAN ==========
+      { id:77, universe:"dc", tags:["animals"], prompt:"Name an animal sidekick or pet associated with a DC hero.",
+        answers:{ plankton:["Krypto","Ace the Bat-Hound","Jumpa"], school:["Streaky the Super-Cat","Comet the Super-Horse","Beppo the Super-Monkey"], rare:["Bat-Cow","Titus","Jarro"], deep:["Proty","Gleek"], krillion:["Wonder Dog","Stripsey"] }},
+      { id:78, universe:"marvel", tags:["animals"], prompt:"Name an animal or non-human companion associated with a Marvel character.",
+        answers:{ plankton:["Lockjaw","Cosmo","Redwing"], school:["Old Lace","Zabu","Devil Dinosaur"], rare:["Hairball","Ms. Lion","Chewie (cat)"], deep:["Lockheed","Araña's spider"], krillion:["Frog-Man's frog","Howard the Duck (sometimes)"] }},
+      { id:79, universe:"both", tags:["animals","characters"], prompt:"Name a character who is an animal or primarily animal-based (not just a code name).",
+        answers:{ plankton:["Rocket Raccoon","Howard the Duck","Beast Boy"], school:["Tiger Shark","Man-Bat","Killer Croc","Lizard"], rare:["Devil Dinosaur","Tigra","Werewolf by Night"], deep:["Gorilla Grodd","Monsieur Mallah","Detective Chimp"], krillion:["Zoomorphs","Animal Man (related)"] }},
+      { id:80, universe:"dc", tags:["animals","characters"], prompt:"Name a member of the Legion of Super-Pets or a super-animal.",
+        answers:{ plankton:["Krypto","Streaky","Beppo","Comet"], school:["Proty","Jumpa"], rare:["Rex the Wonder Dog","Ace the Bat-Hound"], deep:["Gleek","Wonder Dog"], krillion:["The Legion of Super-Pets deep cuts"] }},
+      { id:81, universe:"marvel", tags:["animals"], prompt:"Name a dinosaur or prehistoric creature that has appeared as a character or ally in Marvel.",
+        answers:{ plankton:["Devil Dinosaur","Moon-Boy"], school:["Stegron","Tyrannosaurus (various)"], rare:["The Lizard's forms","Sauron"], deep:["Devil Dinosaur variants","Prehistoric Avengers jokes"], krillion:["The Eldersaurus"] }},
+      { id:82, universe:"dc", tags:["animals"], prompt:"Name a character associated with animals or nature powers in DC.",
+        answers:{ plankton:["Animal Man","Swamp Thing","Poison Ivy"], school:["Beast Boy","Vixen","Floronic Man"], rare:["Freedom Beast","Tasmanian Devil"], deep:["The Red","The Green (concepts)"], krillion:["B'wana Beast","Bushmaster"] }},
+
+      // ========== MORE LORE / RUNS / SPECIFIC ==========
+      { id:83, universe:"marvel", tags:["lore"], prompt:"Name a notable long-running X-Men storyline or era.",
+        answers:{ plankton:["Dark Phoenix Saga","Age of Apocalypse","House of M"], school:["Mutant Massacre","Inferno","Messiah Complex","Schism"], rare:["God Loves Man Kills","Days of Future Past","Fatal Attractions"], deep:["The X-Tinction Agenda","Phalanx Covenant","Operation: Zero Tolerance"], krillion:["The Brood Saga","The Dire Wraiths"] }},
+      { id:84, universe:"dc", tags:["lore"], prompt:"Name a notable long-running Batman storyline or era.",
+        answers:{ plankton:["The Killing Joke","Year One","The Dark Knight Returns","Hush"], school:["Knightfall","No Man's Land","Court of Owls","Death of the Family"], rare:["Long Halloween","Dark Victory","Under the Red Hood"], deep:["Prodigal","Cataclysm","Contagion"], krillion:["Batman: Ego","Gothic"] }},
+      { id:85, universe:"marvel", tags:["lore"], prompt:"Name a notable cosmic or space-based Marvel storyline.",
+        answers:{ plankton:["Infinity Gauntlet","Annihilation","Secret Wars"], school:["Infinity War","The Thanos Quest","Annihilation: Conquest"], rare:["The Trial of Galactus","Herald of Galactus stories"], deep:["The Celestial Madonna","War of Kings"], krillion:["The Magus Saga","The Infinaut"] }},
+      { id:86, universe:"dc", tags:["lore"], prompt:"Name a notable Green Lantern or cosmic DC storyline.",
+        answers:{ plankton:["Blackest Night","Sinestro Corps War","Emerald Twilight"], school:["Rebirth (Green Lantern)","Brightest Day","War of the Green Lanterns"], rare:["The Emerald Dawn","Legacy: The Last Will and Testament of Hal Jordan"], deep:["Tales of the Green Lantern Corps","Mogo Doesn't Socialize"], krillion:["The Prophecy of the Five Inversions"] }},
+      { id:87, universe:"marvel", tags:["characters"], prompt:"Name a member of the Illuminati (Marvel).",
+        answers:{ plankton:["Iron Man","Mr. Fantastic","Doctor Strange","Black Bolt"], school:["Namor","Professor X","Black Panther","Beast"], rare:["Captain America (later)","Medusa"], deep:["The Illuminati of other realities"], krillion:["The Cabal counterparts"] }},
+      { id:88, universe:"dc", tags:["characters"], prompt:"Name a member of the Crime Syndicate or an evil counterpart team.",
+        answers:{ plankton:["Ultraman","Owlman","Superwoman","Johnny Quick","Power Ring"], school:["Sea King","Atomica","Deathstorm"], rare:["Grid","Mazahs"], deep:["The Syndicate of other Earths"], krillion:["Earth-3 deep roster cuts"] }},
+      { id:89, universe:"marvel", tags:["characters"], prompt:"Name a character associated with S.H.I.E.L.D. or a related agency.",
+        answers:{ plankton:["Nick Fury","Maria Hill","Phil Coulson"], school:["Dum Dum Dugan","Sharon Carter","Quake","Mockingbird"], rare:["Gabe Jones","Jasper Sitwell","Valentina Allegra de Fontaine"], deep:["The Contessa","Clay Quartermain"], krillion:["The Howling Commandos deep cuts"] }},
+      { id:90, universe:"dc", tags:["characters"], prompt:"Name a character associated with A.R.G.U.S., Checkmate, or a DC agency.",
+        answers:{ plankton:["Amanda Waller","Steve Trevor"], school:["Sasha Bordeaux","Mister Terrific","King Faraday"], rare:["Snapper Carr","King Faraday deep"], deep:["The Agency operatives"], krillion:["Checkmate Kings and Queens deep roster"] }},
+      { id:91, universe:"both", tags:["lore"], prompt:"Name a comic book format or publishing concept (not a character).",
+        answers:{ plankton:["Graphic novel","Trade paperback","Ongoing series"], school:["Limited series","One-shot","Annual","Omnibus"], rare:["Ashcan","Fanzine","Treasury edition"], deep:["Digest size","B&W magazine format"], krillion:["The original ashcans of the 1930s"] }},
+      { id:92, universe:"marvel", tags:["characters"], prompt:"Name a character who has been a host or avatar of a cosmic or mystical power in Marvel.",
+        answers:{ plankton:["Ghost Rider","Doctor Strange","Scarlet Witch"], school:["Moon Knight","Brother Voodoo","Man-Thing"], rare:["The Spirit of Vengeance hosts","The Vishanti related"], deep:["The God of Stories","The Demogorge"], krillion:["The Many-Angled Ones hosts"] }},
+      { id:93, universe:"dc", tags:["characters"], prompt:"Name a character who has been a host or avatar of a cosmic or mystical power in DC.",
+        answers:{ plankton:["Spectre","Doctor Fate","Swamp Thing"], school:["Deadman","Etrigan","Raven"], rare:["The Presence related","The Voice"], deep:["The Parliament of Trees","The Red"], krillion:["The Dreaming entities"] }},
+      { id:94, universe:"marvel", tags:["teams","characters"], prompt:"Name a member of the Midnight Sons or a horror-leaning Marvel team.",
+        answers:{ plankton:["Ghost Rider","Blade","Doctor Strange"], school:["Morbius","Werewolf by Night","Man-Thing"], rare:["Elsa Bloodstone","Jennifer Kale","Topaz"], deep:["The Nightstalkers","Vengeance"], krillion:["The Darkhold Redeemers"] }},
+      { id:95, universe:"dc", tags:["teams","characters"], prompt:"Name a member of the Shadowpact or a magic-leaning DC team.",
+        answers:{ plankton:["Detective Chimp","Enchantress","Ragman"], school:["Nightmaster","Blue Devil","Nightshade"], rare:["Fisher","Warlock's Daughter"], deep:["The Night Force related"], krillion:["The Trenchcoat Brigade"] }},
+      { id:96, universe:"both", tags:["creators"], prompt:"Name a comic book editor or publisher figure important to Marvel or DC history.",
+        answers:{ plankton:["Stan Lee","Julie Schwartz"], school:["Roy Thomas","Len Wein","Marv Wolfman","Karen Berger"], rare:["Mort Weisinger","Whitney Ellsworth","Joe Orlando"], deep:["Denny O'Neil","Dick Giordano"], krillion:["Sheldon Mayer","Vin Sullivan"] }},
+      { id:97, universe:"marvel", tags:["lore"], prompt:"Name a country, nation, or fictional location that is a sovereign power in Marvel.",
+        answers:{ plankton:["Wakanda","Latveria","Symkaria"], school:["Genosha","Madripoor","Attilan","Krakoa"], rare:["Transia","Bagalia","Sin-Cong"], deep:["Pangea","The Savage Land nations"], krillion:["The floating island nations"] }},
+      { id:98, universe:"dc", tags:["lore"], prompt:"Name a country, nation, or fictional location that is a sovereign power in DC.",
+        answers:{ plankton:["Themyscira","Atlantis","Kahndaq"], school:["Markovia","Zandia","Qurac","Bialya"], rare:["Modora","Pokolistan","Bhutran"], deep:["The hidden Amazon nations","Dinosaur Island"], krillion:["The micro-nations of the DCU"] }},
+      { id:99, universe:"both", tags:["characters"], prompt:"Name a character who has used the name 'Captain Marvel' (any publisher context in comics).",
+        answers:{ plankton:["Carol Danvers","Shazam (Billy Batson)","Mar-Vell"], school:["Monica Rambeau","Genis-Vell","Mary Marvel"], rare:["Phyla-Vell","Noh-Varr (related)"], deep:["Captain Marvel of Earth-S","Kingdom Come versions"], krillion:["The original Fawcett deep cuts"] }},
+      { id:100, universe:"both", tags:["lore"], prompt:"Name a major comic book 'first' or historic milestone.",
+        answers:{ plankton:["Action Comics #1","Detective Comics #27","Fantastic Four #1"], school:["Amazing Fantasy #15","Showcase #4","X-Men #1"], rare:["All-Star Comics #3 (JSA)","Marvel Comics #1"], deep:["New Fun #1","More Fun Comics"], krillion:["The earliest proto-superhero strips"] }}
+    ];
+
+    // ============================================================
+    // RENDER & FILTER
+    // ============================================================
+    const listEl = document.getElementById('prompt-list');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+
+    function renderPrompts(filter = 'all') {
+      listEl.innerHTML = '';
+      const filtered = PROMPTS.filter(p => {
+        if (filter === 'all') return true;
+        if (filter === 'marvel') return p.universe === 'marvel';
+        if (filter === 'dc') return p.universe === 'dc';
+        if (filter === 'both') return p.universe === 'both';
+        return p.tags && p.tags.includes(filter);
+      });
+
+      filtered.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'prompt-card';
+        card.innerHTML = `
+          <div class="prompt-num">PROMPT ${p.id} · ${p.universe.toUpperCase()} · ${(p.tags||[]).join(', ').toUpperCase()}</div>
+          <div class="prompt-text">${p.prompt}</div>
+          <div class="answers">
+            ${tierHTML('plankton', p.answers.plankton)}
+            ${tierHTML('school', p.answers.school)}
+            ${tierHTML('rare', p.answers.rare)}
+            ${tierHTML('deep', p.answers.deep)}
+            ${tierHTML('krillion', p.answers.krillion)}
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+      document.getElementById('stat-prompts').textContent = PROMPTS.length;
+    }
+
+    function tierHTML(tier, arr) {
+      if (!arr || !arr.length) return '';
+      return arr.map(a => `<span class="tier ${tier}">${a}</span>`).join('');
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderPrompts(btn.dataset.filter);
+      });
+    });
+
+    // Navigation
+    document.querySelectorAll('[data-section]').forEach(el => {
+      el.addEventListener('click', () => {
+        const id = el.dataset.section;
+        document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        const navBtn = document.querySelector(`.nav-btn[data-section="${id}"]`);
+        if (navBtn) navBtn.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // ============================================================
+    // PLAYABLE DIVE MODE
+    // ============================================================
+    let divePrompts = [];
+    let diveIndex = 0;
+    let diveScore = 0;
+    let diveResults = [];
+    let timerInterval = null;
+    let timeLeft = 25;
+    const TIER_POINTS = { plankton: 10, school: 30, rare: 60, deep: 85, krillion: 100 };
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function normalize(s) {
+      return (s || '').toLowerCase().replace(/[^a-z0-9\s]/g, '').trim();
+    }
+
+    function scoreAnswer(userAns, prompt) {
+      const u = normalize(userAns);
+      if (!u) return { tier: null, points: 0, matched: null };
+
+      const tiers = ['krillion', 'deep', 'rare', 'school', 'plankton'];
+      for (const tier of tiers) {
+        const list = prompt.answers[tier] || [];
+        for (const ans of list) {
+          const a = normalize(ans);
+          if (u === a || a.includes(u) || u.includes(a)) {
+            return { tier, points: TIER_POINTS[tier], matched: ans };
+          }
+        }
+      }
+      // Fuzzy: any word overlap with rare+ answers
+      for (const tier of ['krillion', 'deep', 'rare']) {
+        const list = prompt.answers[tier] || [];
+        for (const ans of list) {
+          const words = normalize(ans).split(/\s+/);
+          if (words.some(w => w.length > 3 && u.includes(w))) {
+            return { tier, points: TIER_POINTS[tier], matched: ans };
+          }
+        }
+      }
+      return { tier: null, points: 0, matched: null };
+    }
+
+    function startDive() {
+      divePrompts = shuffle(PROMPTS).slice(0, 7);
+      diveIndex = 0;
+      diveScore = 0;
+      diveResults = [];
+      document.getElementById('dive-setup').style.display = 'none';
+      document.getElementById('dive-end').style.display = 'none';
+      document.getElementById('dive-play').style.display = 'block';
+      showPrompt();
+    }
+
+    function showPrompt() {
+      const p = divePrompts[diveIndex];
+      document.getElementById('dive-num').textContent = diveIndex + 1;
+      document.getElementById('dive-score').textContent = diveScore;
+      document.getElementById('dive-depth').textContent = diveScore * 10;
+      document.getElementById('dive-prompt').textContent = p.prompt;
+      document.getElementById('dive-input').value = '';
+      document.getElementById('dive-feedback').innerHTML = '';
+      document.getElementById('dive-input').focus();
+
+      clearInterval(timerInterval);
+      const useTimer = document.getElementById('use-timer').checked;
+      const fill = document.getElementById('timer-fill');
+      if (useTimer) {
+        timeLeft = 25;
+        fill.style.width = '100%';
+        fill.classList.remove('urgent');
+        timerInterval = setInterval(() => {
+          timeLeft -= 0.1;
+          const pct = Math.max(0, (timeLeft / 25) * 100);
+          fill.style.width = pct + '%';
+          if (timeLeft <= 8) fill.classList.add('urgent');
+          if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            submitAnswer(true);
+          }
+        }, 100);
+      } else {
+        fill.style.width = '100%';
+      }
+    }
+
+    function submitAnswer(timedOut = false) {
+      clearInterval(timerInterval);
+      const input = document.getElementById('dive-input');
+      const userAns = timedOut ? '' : input.value;
+      const p = divePrompts[diveIndex];
+      const result = scoreAnswer(userAns, p);
+      diveScore += result.points;
+      diveResults.push({ prompt: p.prompt, user: userAns || '(time)', ...result });
+
+      const fb = document.getElementById('dive-feedback');
+      if (result.tier) {
+        fb.innerHTML = `<div class="dive-result">Matched <strong>${result.matched}</strong> → <span class="tier ${result.tier}">${result.tier}</span> +${result.points}</div>`;
+      } else {
+        fb.innerHTML = `<div class="dive-result miss">${timedOut ? 'Time up.' : 'No match in bank.'} +0 — keep diving.</div>`;
+      }
+
+      document.getElementById('dive-score').textContent = diveScore;
+      document.getElementById('dive-depth').textContent = diveScore * 10;
+
+      setTimeout(() => {
+        diveIndex++;
+        if (diveIndex >= 7) endDive();
+        else showPrompt();
+      }, 1400);
+    }
+
+    function endDive() {
+      document.getElementById('dive-play').style.display = 'none';
+      document.getElementById('dive-end').style.display = 'block';
+      const depth = diveScore * 10;
+      document.getElementById('final-depth').textContent = depth + 'm';
+      document.getElementById('final-score').textContent = diveScore + ' points';
+      let html = '<div style="margin-top:1rem;">';
+      diveResults.forEach((r, i) => {
+        html += `<div style="margin-bottom:0.5rem;font-size:1.05rem;"><strong>${i+1}.</strong> ${r.user || '—'} ${r.tier ? `<span class="tier ${r.tier}">${r.tier} +${r.points}</span>` : '<span style="color:var(--dim)">+0</span>'}</div>`;
+      });
+      html += '</div>';
+      document.getElementById('dive-summary').innerHTML = html;
+    }
+
+    document.getElementById('start-dive').addEventListener('click', startDive);
+    document.getElementById('dive-again').addEventListener('click', () => {
+      document.getElementById('dive-end').style.display = 'none';
+      document.getElementById('dive-setup').style.display = 'block';
+    });
+    document.getElementById('submit-answer').addEventListener('click', () => submitAnswer(false));
+    document.getElementById('dive-input').addEventListener('keydown', e => {
+      if (e.key === 'Enter') submitAnswer(false);
+    });
+
+    // Initial
+    renderPrompts();
+  </script>
+</body>
+</html>
